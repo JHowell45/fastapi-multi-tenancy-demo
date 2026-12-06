@@ -27,10 +27,10 @@ ENV UV_COMPILE_BYTECODE=1
 # uv Cache
 # Ref: https://docs.astral.sh/uv/guides/integration/docker/#caching
 ENV UV_LINK_MODE=copy
-ENV PYTHONPATH=/app
+ENV PYTHONPATH=/api
 # Place executables in the environment at the front of the path
 # Ref: https://docs.astral.sh/uv/guides/integration/docker/#using-the-environment
-ENV PATH="/app/.venv/bin:$PATH"
+ENV PATH="/api/.venv/bin:$PATH"
 
 #########################################################
 # Install dependencies                                  #
