@@ -3,12 +3,15 @@ x-db-configs:
   shm_size: 128mb
 
 services:
-  app:
+  api:
+    image: mt-demo-api:local
     build:
       context: ./api
   db-1:
     <<: *db-configs
     image: postgres:19.0-bookworm
+    restart: always
+    shm_size: 128mb
     environment:
       POSTGRES_USER: ${DB_USER_MAIN?variable note set}
       POSTGRES_PASSWORD: ${DB_PASS_MAIN?variable note set}
@@ -16,7 +19,12 @@ services:
   db-2:
     <<: *db-configs
     image: postgres:19.0-bookworm
+    restart: always
+    shm_size: 128mb
     environment:
       POSTGRES_USER: ${DB_USER_TENANT_1?variable note set}
       POSTGRES_PASSWORD: ${DB_PASS_TENANT_1?variable note set}
       POSTGRES_DB: ${DB_NAME_TENANT_1?variable note set}
+volumes:
+  db1-data:
+  db2-data:
