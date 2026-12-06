@@ -10,13 +10,13 @@ services:
     <<: *db-configs
     image: postgres:19.0-bookworm
     environment:
-      POSTGRES_USER: ${DB_USER?variable note set}
-      POSTGRES_PASSWORD: ${DB_PASS?variable note set}
-      POSTGRES_DB: ${DB_NAME?variable note set}
+      POSTGRES_USER: ${DB_USER_MAIN?variable note set}
+      POSTGRES_PASSWORD: ${DB_PASS_MAIN?variable note set}
+      POSTGRES_DB: ${DB_NAME_MAIN?variable note set}
   db-2:
     <<: *db-configs
     image: postgres:19.0-bookworm
     environment:
-      POSTGRES_USER: ${DB_USER?variable note set}
-      POSTGRES_PASSWORD: ${DB_PASS?variable note set}
-      POSTGRES_DB: ${DB_NAME?variable note set}
+      POSTGRES_USER: ${DB_USER_TENANT_1?variable note set}
+      POSTGRES_PASSWORD: ${DB_PASS_TENANT_1?variable note set}
+      POSTGRES_DB: ${DB_NAME_TENANT_1?variable note set}
